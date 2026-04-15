@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Key } from '@/ui/Key'
 import { Panel } from '@/ui/Panel'
+import { RangeSelector } from '@/ui/RangeSelector'
+import type { RangeId } from '@/ui/ranges'
 import { TopBar } from '@/ui/TopBar'
 import {
   COUNT_MAX,
@@ -14,6 +16,8 @@ import type { SpeedRunConfig } from './config'
 import styles from './SpeedRunSelect.module.css'
 
 type Props = {
+  rangeId: RangeId
+  onRangeChange: (id: RangeId) => void
   onStart: (config: SpeedRunConfig) => void
   onExit: () => void
 }
@@ -21,7 +25,12 @@ type Props = {
 type Variant = 'menu' | 'custom'
 type CustomKind = 'count' | 'time'
 
-export function SpeedRunSelect({ onStart, onExit }: Props) {
+export function SpeedRunSelect({
+  rangeId,
+  onRangeChange,
+  onStart,
+  onExit,
+}: Props) {
   const [variant, setVariant] = useState<Variant>('menu')
   const [customKind, setCustomKind] = useState<CustomKind>('count')
   const [customCount, setCustomCount] = useState(20)
@@ -139,6 +148,12 @@ export function SpeedRunSelect({ onStart, onExit }: Props) {
             </Key>
           </li>
         </ul>
+
+        <RangeSelector
+          rangeId={rangeId}
+          onChange={onRangeChange}
+          className={styles.rangeGroup}
+        />
       </div>
     </Panel>
   )
