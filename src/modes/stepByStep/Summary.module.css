@@ -46,6 +46,40 @@
   vertical-align: middle;
 }
 
+.stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.7rem 0 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.time {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--brass-bright);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 8px rgba(230, 198, 132, 0.25);
+}
+
+.sep {
+  color: var(--muted);
+}
+
+.clean {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--brass);
+}
+
+.mistakes {
+  font-family: var(--font-mono);
+  color: var(--wrong);
+  font-weight: 700;
+}
+
 .breakdown {
   list-style: none;
   padding: 0;

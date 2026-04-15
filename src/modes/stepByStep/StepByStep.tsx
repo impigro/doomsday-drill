@@ -9,19 +9,13 @@ import { Key } from '@/ui/Key'
 import { Panel } from '@/ui/Panel'
 import { TopBar } from '@/ui/TopBar'
 import { buildQuestions } from './questions'
+import { formatElapsed } from './formatTime'
 import { Summary } from './Summary'
 import styles from './StepByStep.module.css'
 
 const ADVANCE_DELAY = 450
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V']
-
-function formatElapsed(ms: number): string {
-  const total = Math.max(0, Math.floor(ms / 1000))
-  const mm = Math.floor(total / 60)
-  const ss = (total % 60).toString().padStart(2, '0')
-  return `${mm}:${ss}`
-}
 
 const DAY_GRID: { value: DayIndex; label: string }[] = [
   { value: 1, label: 'Mon' },
@@ -47,9 +41,11 @@ export function StepByStep({ onExit, range }: Props) {
   const [stepIndex, setStepIndex] = useState(0)
   const [lastCorrect, setLastCorrect] = useState<DayIndex | null>(null)
   const [wrong, setWrong] = useState<Set<DayIndex>>(() => new Set())
+  const [mistakes, setMistakes] = useState(0)
   const [phase, setPhase] = useState<Phase>('answering')
   const [roundStart, setRoundStart] = useState(() => Date.now())
   const [now, setNow] = useState(() => Date.now())
+  const [finalMs, setFinalMs] = useState<number | null>(null)
   const [cheatsheetOpen, setCheatsheetOpen] = useState(false)
 
   const resetForStep = useCallback(() => {
@@ -60,6 +56,8 @@ export function StepByStep({ onExit, range }: Props) {
   const nextRound = useCallback(() => {
     setStepIndex(0)
     setLastCorrect(null)
+    setMistakes(0)
+    setFinalMs(null)
     resetForStep()
     setSolution(solve(randomDate(range)))
     const t = Date.now()
@@ -77,6 +75,7 @@ export function StepByStep({ onExit, range }: Props) {
     if (phase !== 'correct') return
     const t = setTimeout(() => {
       if (stepIndex + 1 >= questions.length) {
+        setFinalMs(Date.now() - roundStart)
         setPhase('done')
       } else {
         setStepIndex((i) => i + 1)
@@ -84,7 +83,7 @@ export function StepByStep({ onExit, range }: Props) {
       }
     }, ADVANCE_DELAY)
     return () => clearTimeout(t)
-  }, [phase, stepIndex, questions.length, resetForStep])
+  }, [phase, stepIndex, questions.length, resetForStep, roundStart])
 
   if (phase === 'done') {
     return (
@@ -95,7 +94,12 @@ export function StepByStep({ onExit, range }: Props) {
             onBack={onExit}
             onCheatsheet={() => setCheatsheetOpen(true)}
           />
-          <Summary solution={solution} onNext={nextRound} />
+          <Summary
+            solution={solution}
+            elapsedMs={finalMs ?? now - roundStart}
+            mistakes={mistakes}
+            onNext={nextRound}
+          />
         </Panel>
         <Cheatsheet open={cheatsheetOpen} onClose={() => setCheatsheetOpen(false)} />
       </>
@@ -117,6 +121,7 @@ export function StepByStep({ onExit, range }: Props) {
         next.add(value)
         return next
       })
+      setMistakes((m) => m + 1)
     }
   }
 

@@ -3,17 +3,22 @@ import { DAYS } from '@/engine/dayOfWeek'
 import { Key } from '@/ui/Key'
 import { Panel } from '@/ui/Panel'
 import { monthName, ordinal } from './formatDate'
+import { formatElapsed } from './formatTime'
 import styles from './Summary.module.css'
 
 type Props = {
   solution: Solution
+  elapsedMs: number
+  mistakes: number
   onNext: () => void
 }
 
-export function Summary({ solution, onNext }: Props) {
+export function Summary({ solution, elapsedMs, mistakes, onNext }: Props) {
   const { date, centuryAnchor, yearDoomsday, monthDoomsday, dayOfWeek, leap } = solution
   const century = Math.floor(date.year / 100)
   const offset = date.day - monthDoomsday
+  const mistakeLabel =
+    mistakes === 0 ? 'clean solve' : `${mistakes} ${mistakes === 1 ? 'slip' : 'slips'}`
 
   return (
     <section className={styles.root}>
@@ -25,6 +30,15 @@ export function Summary({ solution, onNext }: Props) {
           {DAYS[dayOfWeek]}
           {leap ? <span className={styles.leap}>leap</span> : null}
         </h2>
+        <p className={styles.stats}>
+          <span className={styles.time}>{formatElapsed(elapsedMs)}</span>
+          <span className={styles.sep} aria-hidden="true">
+            ·
+          </span>
+          <span className={mistakes === 0 ? styles.clean : styles.mistakes}>
+            {mistakeLabel}
+          </span>
+        </p>
       </Panel>
 
       <Panel variant="inset">
