@@ -152,47 +152,97 @@
   margin-right: 0.35rem;
 }
 
-.months {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
-  column-gap: 0.75rem;
-  row-gap: 0.25rem;
-  align-items: baseline;
-  padding: 0.35rem 0.4rem;
-  border-top: 1px solid var(--line-dark);
-  border-bottom: 1px solid var(--line-dark);
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  flex: 1 1 auto;
+  min-width: 3.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.45rem 0.5rem 0.4rem;
+  background: linear-gradient(180deg, var(--inset-top) 0%, var(--inset-bottom) 100%);
+  border: 1px solid var(--line-dark);
+  border-radius: 5px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.03),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.5);
 }
 
-.monthRow {
-  display: contents;
-}
-
-.monthName {
-  color: var(--brass);
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 0.84rem;
-  letter-spacing: 0.05em;
-}
-
-.monthDoom {
+.chipDoom {
   color: var(--brass-bright);
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
-  text-align: right;
-  min-width: 1.5rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-shadow: 0 0 6px rgba(230, 198, 132, 0.2);
 }
 
-.monthNote {
+.chipLabel {
   color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.leapGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  column-gap: 0.5rem;
+  row-gap: 0.35rem;
+  align-items: baseline;
+  padding: 0.5rem 0.5rem 0.6rem;
+  border-top: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.leapHead {
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.leapHead:first-child {
+  text-align: left;
+}
+
+.leapRowGroup {
+  display: contents;
+}
+
+.leapMonth {
+  color: var(--brass);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.05em;
+}
+
+.leapVal {
+  color: var(--brass-bright);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.02em;
+  font-weight: 700;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.leapRowGroup .leapVal:last-child {
+  color: var(--brass-bright);
+  text-shadow: 0 0 8px rgba(230, 198, 132, 0.35);
 }
 
 .formula {
