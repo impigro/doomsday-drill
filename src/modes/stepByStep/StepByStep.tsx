@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { DayIndex } from '@/engine/dayOfWeek'
 import { solve } from '@/engine/solve'
 import { randomDate } from '@/engine/randomDate'
+import type { YearRange } from '@/engine/randomDate'
 import { Cheatsheet } from '@/ui/Cheatsheet'
 import { DateDisplay } from '@/ui/DateDisplay'
 import { Key } from '@/ui/Key'
@@ -34,12 +35,13 @@ const DAY_GRID: { value: DayIndex; label: string }[] = [
 
 type Props = {
   onExit: () => void
+  range?: YearRange
 }
 
 type Phase = 'answering' | 'correct' | 'done'
 
-export function StepByStep({ onExit }: Props) {
-  const [solution, setSolution] = useState(() => solve(randomDate()))
+export function StepByStep({ onExit, range }: Props) {
+  const [solution, setSolution] = useState(() => solve(randomDate(range)))
   const questions = useMemo(() => buildQuestions(solution), [solution])
 
   const [stepIndex, setStepIndex] = useState(0)
@@ -59,11 +61,11 @@ export function StepByStep({ onExit }: Props) {
     setStepIndex(0)
     setLastCorrect(null)
     resetForStep()
-    setSolution(solve(randomDate()))
+    setSolution(solve(randomDate(range)))
     const t = Date.now()
     setRoundStart(t)
     setNow(t)
-  }, [resetForStep])
+  }, [resetForStep, range])
 
   useEffect(() => {
     if (phase === 'done') return
