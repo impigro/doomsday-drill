@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { DayIndex } from '@/engine/dayOfWeek'
 import { solve } from '@/engine/solve'
 import type { Solution } from '@/engine/solve'
@@ -10,6 +10,8 @@ import { Key } from '@/ui/Key'
 import { Panel } from '@/ui/Panel'
 import { TopBar } from '@/ui/TopBar'
 import { formatElapsed } from '@/ui/formatTime'
+import type { RangeId } from '@/ui/ranges'
+import { useStats } from '@/hooks/useStats'
 import type { SpeedRunConfig } from './config'
 import { Summary } from './Summary'
 import styles from './SpeedRun.module.css'
@@ -39,10 +41,13 @@ type Phase = 'answering' | 'revealing' | 'done'
 type Props = {
   onExit: () => void
   range?: YearRange
+  rangeId: RangeId
   config: SpeedRunConfig
 }
 
-export function SpeedRun({ onExit, range, config }: Props) {
+export function SpeedRun({ onExit, range, rangeId, config }: Props) {
+  const { recordSession } = useStats()
+  const recordedRef = useRef(false)
   const [solution, setSolution] = useState(() => solve(randomDate(range)))
   const [roundIndex, setRoundIndex] = useState(0)
   const [results, setResults] = useState<RoundResult[]>([])
@@ -129,7 +134,27 @@ export function SpeedRun({ onExit, range, config }: Props) {
     setRoundStart(t)
     setNow(t)
     setRoundElapsed(null)
+    recordedRef.current = false
   }, [range])
+
+  useEffect(() => {
+    if (phase !== 'done' || recordedRef.current) return
+    recordedRef.current = true
+    const correct = results.filter((r) => r.correct).length
+    const durationMs =
+      config.kind === 'time'
+        ? config.seconds * 1000
+        : results.reduce((sum, r) => sum + r.elapsedMs, 0)
+    recordSession({
+      kind: 'speedRun',
+      rangeId,
+      config,
+      correct,
+      total: results.length,
+      durationMs,
+      endedAt: Date.now(),
+    })
+  }, [phase, results, config, rangeId, recordSession])
 
   if (phase === 'done') {
     return (

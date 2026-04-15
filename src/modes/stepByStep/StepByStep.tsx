@@ -9,6 +9,8 @@ import { Key } from '@/ui/Key'
 import { Panel } from '@/ui/Panel'
 import { TopBar } from '@/ui/TopBar'
 import { formatElapsed } from '@/ui/formatTime'
+import type { RangeId } from '@/ui/ranges'
+import { useStats } from '@/hooks/useStats'
 import { buildQuestions } from './questions'
 import { Summary } from './Summary'
 import styles from './StepByStep.module.css'
@@ -30,11 +32,13 @@ const DAY_GRID: { value: DayIndex; label: string }[] = [
 type Props = {
   onExit: () => void
   range?: YearRange
+  rangeId: RangeId
 }
 
 type Phase = 'answering' | 'correct' | 'done'
 
-export function StepByStep({ onExit, range }: Props) {
+export function StepByStep({ onExit, range, rangeId }: Props) {
+  const { recordSession } = useStats()
   const [solution, setSolution] = useState(() => solve(randomDate(range)))
   const questions = useMemo(() => buildQuestions(solution), [solution])
 
@@ -75,15 +79,33 @@ export function StepByStep({ onExit, range }: Props) {
     if (phase !== 'correct') return
     const t = setTimeout(() => {
       if (stepIndex + 1 >= questions.length) {
-        setFinalMs(Date.now() - roundStart)
+        const endedAt = Date.now()
+        const durationMs = endedAt - roundStart
+        setFinalMs(durationMs)
         setPhase('done')
+        recordSession({
+          kind: 'stepByStep',
+          rangeId,
+          durationMs,
+          mistakes,
+          endedAt,
+        })
       } else {
         setStepIndex((i) => i + 1)
         resetForStep()
       }
     }, ADVANCE_DELAY)
     return () => clearTimeout(t)
-  }, [phase, stepIndex, questions.length, resetForStep, roundStart])
+  }, [
+    phase,
+    stepIndex,
+    questions.length,
+    resetForStep,
+    roundStart,
+    mistakes,
+    rangeId,
+    recordSession,
+  ])
 
   if (phase === 'done') {
     return (

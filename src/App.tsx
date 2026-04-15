@@ -40,7 +40,7 @@ export default function App() {
   }
 
   if (screen.kind === 'stepByStep') {
-    return <StepByStep range={range} onExit={backToMenu} />
+    return <StepByStep range={range} rangeId={rangeId} onExit={backToMenu} />
   }
 
   if (screen.kind === 'speedRunSelect') {
@@ -58,6 +58,7 @@ export default function App() {
     return (
       <SpeedRun
         range={range}
+        rangeId={rangeId}
         config={screen.config}
         onExit={() => setScreen({ kind: 'speedRunSelect' })}
       />
@@ -79,6 +80,7 @@ export default function App() {
     <StepDrill
       kind={screen.drillKind}
       range={range}
+      rangeId={rangeId}
       onExit={() => setScreen({ kind: 'stepDrillSelect' })}
     />
   )

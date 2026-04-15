@@ -5,6 +5,8 @@ import { Cheatsheet } from '@/ui/Cheatsheet'
 import { Key } from '@/ui/Key'
 import { Panel } from '@/ui/Panel'
 import { TopBar } from '@/ui/TopBar'
+import type { RangeId } from '@/ui/ranges'
+import { useStats } from '@/hooks/useStats'
 import { nextQuestion, DRILL_KIND_LABEL } from './drillQuestions'
 import type { DrillKind, DrillQuestion } from './drillQuestions'
 import styles from './StepDrill.module.css'
@@ -28,9 +30,12 @@ type Props = {
   kind: DrillKind
   onExit: () => void
   range?: YearRange
+  rangeId: RangeId
 }
 
-export function StepDrill({ kind, onExit, range }: Props) {
+export function StepDrill({ kind, onExit, range, rangeId }: Props) {
+  const { recordSession } = useStats()
+  const [sessionStart] = useState(() => Date.now())
   const [question, setQuestion] = useState<DrillQuestion>(() =>
     nextQuestion(kind, range),
   )
@@ -76,6 +81,32 @@ export function StepDrill({ kind, onExit, range }: Props) {
     [phase, question],
   )
 
+  const handleExit = useCallback(() => {
+    if (totalSolves > 0) {
+      const endedAt = Date.now()
+      recordSession({
+        kind: 'stepDrill',
+        rangeId,
+        drillKind: kind,
+        correct: correctSolves,
+        total: totalSolves,
+        bestStreak,
+        durationMs: endedAt - sessionStart,
+        endedAt,
+      })
+    }
+    onExit()
+  }, [
+    totalSolves,
+    correctSolves,
+    bestStreak,
+    kind,
+    rangeId,
+    sessionStart,
+    onExit,
+    recordSession,
+  ])
+
   const accuracyLabel =
     totalSolves === 0 ? '—' : `${correctSolves}/${totalSolves}`
   const streakLabel =
@@ -88,7 +119,7 @@ export function StepDrill({ kind, onExit, range }: Props) {
       <Panel className={styles.root}>
         <TopBar
           label={DRILL_KIND_LABEL[kind]}
-          onBack={onExit}
+          onBack={handleExit}
           onCheatsheet={() => setCheatsheetOpen(true)}
         />
         <div className={styles.game}>
