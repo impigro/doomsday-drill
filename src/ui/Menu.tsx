@@ -3,25 +3,11 @@ import { Cheatsheet } from './Cheatsheet'
 import { DateDisplay } from './DateDisplay'
 import { Key } from './Key'
 import { Panel } from './Panel'
-import {
-  NORMAL_RANGE,
-  WIDE_RANGE,
-  EXTREME_RANGE,
-} from '@/engine/randomDate'
-import type { YearRange } from '@/engine/randomDate'
+import { RangeSelector } from './RangeSelector'
+import type { RangeId } from './ranges'
 import styles from './Menu.module.css'
 
 export type ModeId = 'stepByStep' | 'speedRun' | 'challenge' | 'stepDrill'
-
-type RangeId = 'normal' | 'wide' | 'extreme'
-
-type RangeEntry = { id: RangeId; label: string; range: YearRange }
-
-const RANGES: RangeEntry[] = [
-  { id: 'normal', label: '1900 – 2100', range: NORMAL_RANGE },
-  { id: 'wide', label: '1500 – 2500', range: WIDE_RANGE },
-  { id: 'extreme', label: '0 – 5000', range: EXTREME_RANGE },
-]
 
 type ModeEntry = {
   id: ModeId
@@ -58,19 +44,19 @@ const MODES: ModeEntry[] = [
     roman: 'IV',
     title: 'Step Drill',
     blurb: 'Grind a single step.',
-    available: false,
+    available: true,
   },
 ]
 
 type Props = {
-  onSelect: (mode: ModeId, range: YearRange) => void
+  rangeId: RangeId
+  onRangeChange: (id: RangeId) => void
+  onSelect: (mode: ModeId) => void
 }
 
-export function Menu({ onSelect }: Props) {
+export function Menu({ rangeId, onRangeChange, onSelect }: Props) {
   const today = new Date()
   const [cheatsheetOpen, setCheatsheetOpen] = useState(false)
-  const [rangeId, setRangeId] = useState<RangeId>('normal')
-  const selectedRange = RANGES.find((r) => r.id === rangeId) ?? RANGES[0]
 
   return (
     <>
@@ -104,7 +90,7 @@ export function Menu({ onSelect }: Props) {
                 <Key
                   className={styles.modeKey}
                   disabled={!m.available}
-                  onClick={() => m.available && onSelect(m.id, selectedRange.range)}
+                  onClick={() => m.available && onSelect(m.id)}
                 >
                   <span className={styles.num}>{m.roman}</span>
                   <span className={styles.modeBody}>
@@ -117,26 +103,11 @@ export function Menu({ onSelect }: Props) {
             ))}
           </ul>
 
-          <div className={styles.rangeGroup} role="radiogroup" aria-label="Year range">
-            <p className={styles.rangeLabel}>— Year Range —</p>
-            <div className={styles.ranges}>
-              {RANGES.map((r) => {
-                const isActive = r.id === rangeId
-                return (
-                  <Key
-                    key={r.id}
-                    className={styles.rangeKey}
-                    tone={isActive ? 'correct' : 'default'}
-                    onClick={() => setRangeId(r.id)}
-                    role="radio"
-                    aria-checked={isActive}
-                  >
-                    {r.label}
-                  </Key>
-                )
-              })}
-            </div>
-          </div>
+          <RangeSelector
+            rangeId={rangeId}
+            onChange={onRangeChange}
+            className={styles.rangeGroup}
+          />
         </main>
       </Panel>
       <Cheatsheet open={cheatsheetOpen} onClose={() => setCheatsheetOpen(false)} />

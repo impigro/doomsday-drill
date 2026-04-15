@@ -1,55 +1,85 @@
 import { useState } from 'react'
 import { Menu } from '@/ui/Menu'
+import { rangeFromId } from '@/ui/ranges'
+import type { RangeId } from '@/ui/ranges'
 import { StepByStep } from '@/modes/stepByStep/StepByStep'
 import { SpeedRun } from '@/modes/speedRun/SpeedRun'
 import { SpeedRunSelect } from '@/modes/speedRun/SpeedRunSelect'
 import type { SpeedRunConfig } from '@/modes/speedRun/config'
-import type { YearRange } from '@/engine/randomDate'
+import { StepDrill } from '@/modes/stepDrill/StepDrill'
+import { StepDrillSelect } from '@/modes/stepDrill/StepDrillSelect'
+import type { DrillKind } from '@/modes/stepDrill/drillQuestions'
 
 type Screen =
   | { kind: 'menu' }
-  | { kind: 'stepByStep'; range: YearRange }
-  | { kind: 'speedRunSelect'; range: YearRange }
-  | { kind: 'speedRun'; range: YearRange; config: SpeedRunConfig }
+  | { kind: 'stepByStep' }
+  | { kind: 'speedRunSelect' }
+  | { kind: 'speedRun'; config: SpeedRunConfig }
+  | { kind: 'stepDrillSelect' }
+  | { kind: 'stepDrill'; drillKind: DrillKind }
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>({ kind: 'menu' })
+  const [rangeId, setRangeId] = useState<RangeId>('normal')
 
   const backToMenu = () => setScreen({ kind: 'menu' })
+  const range = rangeFromId(rangeId)
 
   if (screen.kind === 'menu') {
     return (
       <Menu
-        onSelect={(mode, range) => {
-          if (mode === 'stepByStep') setScreen({ kind: 'stepByStep', range })
-          else if (mode === 'speedRun') setScreen({ kind: 'speedRunSelect', range })
+        rangeId={rangeId}
+        onRangeChange={setRangeId}
+        onSelect={(mode) => {
+          if (mode === 'stepByStep') setScreen({ kind: 'stepByStep' })
+          else if (mode === 'speedRun') setScreen({ kind: 'speedRunSelect' })
+          else if (mode === 'stepDrill') setScreen({ kind: 'stepDrillSelect' })
         }}
       />
     )
   }
 
   if (screen.kind === 'stepByStep') {
-    return <StepByStep range={screen.range} onExit={backToMenu} />
+    return <StepByStep range={range} onExit={backToMenu} />
   }
 
   if (screen.kind === 'speedRunSelect') {
     return (
       <SpeedRunSelect
+        rangeId={rangeId}
+        onRangeChange={setRangeId}
         onExit={backToMenu}
-        onStart={(config) =>
-          setScreen({ kind: 'speedRun', range: screen.range, config })
-        }
+        onStart={(config) => setScreen({ kind: 'speedRun', config })}
+      />
+    )
+  }
+
+  if (screen.kind === 'speedRun') {
+    return (
+      <SpeedRun
+        range={range}
+        config={screen.config}
+        onExit={() => setScreen({ kind: 'speedRunSelect' })}
+      />
+    )
+  }
+
+  if (screen.kind === 'stepDrillSelect') {
+    return (
+      <StepDrillSelect
+        rangeId={rangeId}
+        onRangeChange={setRangeId}
+        onExit={backToMenu}
+        onStart={(drillKind) => setScreen({ kind: 'stepDrill', drillKind })}
       />
     )
   }
 
   return (
-    <SpeedRun
-      range={screen.range}
-      config={screen.config}
-      onExit={() =>
-        setScreen({ kind: 'speedRunSelect', range: screen.range })
-      }
+    <StepDrill
+      kind={screen.drillKind}
+      range={range}
+      onExit={() => setScreen({ kind: 'stepDrillSelect' })}
     />
   )
 }

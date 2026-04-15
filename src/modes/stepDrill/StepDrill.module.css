@@ -1,0 +1,110 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 32rem;
+  margin: 0 auto;
+  width: 100%;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  overflow: hidden;
+}
+
+.game {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 0.85rem 1rem;
+  gap: 0.75rem;
+}
+
+.statsPanel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0.75rem 0.5rem;
+}
+
+.statCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 0.25rem;
+  border-right: 1px solid var(--line-dark);
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.03);
+}
+
+.statCell:last-child {
+  border-right: none;
+  box-shadow: none;
+}
+
+.statValue {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--brass-bright);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 8px rgba(230, 198, 132, 0.2);
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+.statLabel {
+  font-family: var(--font-serif);
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.prompt {
+  text-align: center;
+  padding: 0.25rem 0.5rem 0;
+}
+
+.prompt .promptLabel + .promptText {
+  margin-top: 0.35rem;
+}
+
+.promptLabel {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin: 0;
+}
+
+.promptText {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--brass-bright);
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.8),
+    0 0 12px rgba(230, 198, 132, 0.2);
+  margin: 0;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.grid > .option:nth-child(7) {
+  grid-column: 2;
+}
+
+.option {
+  min-height: 60px;
+  font-size: 1rem;
+}
