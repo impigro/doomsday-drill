@@ -1,20 +1,20 @@
+import { useState } from 'react'
+import { Menu } from '@/ui/Menu'
+import type { ModeId } from '@/ui/Menu'
+import { StepByStep } from '@/modes/stepByStep/StepByStep'
+
+type Screen = { kind: 'menu' } | { kind: 'mode'; mode: ModeId }
+
 export default function App() {
-  return (
-    <main
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        minHeight: '100dvh',
-        padding: '2rem',
-        textAlign: 'center',
-      }}
-    >
-      <h1 style={{ margin: 0, fontSize: '1.75rem' }}>Doomsday Drill</h1>
-      <p style={{ color: 'var(--muted)', marginTop: '0.5rem' }}>
-        Scaffold ready. Game starts next session.
-      </p>
-    </main>
-  )
+  const [screen, setScreen] = useState<Screen>({ kind: 'menu' })
+
+  if (screen.kind === 'menu') {
+    return <Menu onSelect={(mode) => setScreen({ kind: 'mode', mode })} />
+  }
+
+  if (screen.mode === 'stepByStep') {
+    return <StepByStep onExit={() => setScreen({ kind: 'menu' })} />
+  }
+
+  return <Menu onSelect={(mode) => setScreen({ kind: 'mode', mode })} />
 }

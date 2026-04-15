@@ -16,6 +16,9 @@ coverage
 # Reference-only prototype (read-only, never commit)
 reference/
 
+# Throwaway UI mockups
+mockups/
+
 # Claude Code local settings (per-machine permissions)
 .claude/settings.local.json
 
