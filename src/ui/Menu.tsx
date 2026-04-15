@@ -44,7 +44,7 @@ const MODES: ModeEntry[] = [
     roman: 'II',
     title: 'Speed Run',
     blurb: 'Pick the final day.',
-    available: false,
+    available: true,
   },
   {
     id: 'challenge',

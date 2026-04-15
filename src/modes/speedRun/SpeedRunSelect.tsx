@@ -1,0 +1,145 @@
+import { useState } from 'react'
+import { Key } from '@/ui/Key'
+import { Panel } from '@/ui/Panel'
+import { TopBar } from '@/ui/TopBar'
+import {
+  COUNT_MAX,
+  COUNT_MIN,
+  MARATHON,
+  SPRINT,
+  TIME_MAX_SEC,
+  TIME_MIN_SEC,
+} from './config'
+import type { SpeedRunConfig } from './config'
+import styles from './SpeedRunSelect.module.css'
+
+type Props = {
+  onStart: (config: SpeedRunConfig) => void
+  onExit: () => void
+}
+
+type Variant = 'menu' | 'custom'
+type CustomKind = 'count' | 'time'
+
+export function SpeedRunSelect({ onStart, onExit }: Props) {
+  const [variant, setVariant] = useState<Variant>('menu')
+  const [customKind, setCustomKind] = useState<CustomKind>('count')
+  const [customCount, setCustomCount] = useState(20)
+  const [customMinutes, setCustomMinutes] = useState(5)
+
+  if (variant === 'custom') {
+    const startCustom = () => {
+      if (customKind === 'count') {
+        onStart({ kind: 'count', count: customCount })
+      } else {
+        onStart({ kind: 'time', seconds: customMinutes * 60 })
+      }
+    }
+    return (
+      <Panel className={styles.root}>
+        <TopBar label="Custom" onBack={() => setVariant('menu')} />
+        <div className={styles.body}>
+          <div className={styles.toggle} role="radiogroup" aria-label="Mode">
+            <Key
+              className={styles.toggleKey}
+              tone={customKind === 'count' ? 'correct' : 'default'}
+              onClick={() => setCustomKind('count')}
+              role="radio"
+              aria-checked={customKind === 'count'}
+            >
+              By count
+            </Key>
+            <Key
+              className={styles.toggleKey}
+              tone={customKind === 'time' ? 'correct' : 'default'}
+              onClick={() => setCustomKind('time')}
+              role="radio"
+              aria-checked={customKind === 'time'}
+            >
+              By time
+            </Key>
+          </div>
+
+          <Panel variant="inset" className={styles.valueWell}>
+            {customKind === 'count' ? (
+              <>
+                <p className={styles.bigValue}>{customCount}</p>
+                <p className={styles.bigUnit}>solves</p>
+                <input
+                  type="range"
+                  className={styles.slider}
+                  min={COUNT_MIN}
+                  max={COUNT_MAX}
+                  step={1}
+                  value={customCount}
+                  onChange={(e) => setCustomCount(Number(e.target.value))}
+                  aria-label="Number of solves"
+                />
+                <div className={styles.sliderLabels}>
+                  <span>{COUNT_MIN}</span>
+                  <span>{COUNT_MAX}</span>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className={styles.bigValue}>{customMinutes}</p>
+                <p className={styles.bigUnit}>
+                  {customMinutes === 1 ? 'minute' : 'minutes'}
+                </p>
+                <input
+                  type="range"
+                  className={styles.slider}
+                  min={TIME_MIN_SEC / 60}
+                  max={TIME_MAX_SEC / 60}
+                  step={1}
+                  value={customMinutes}
+                  onChange={(e) => setCustomMinutes(Number(e.target.value))}
+                  aria-label="Minutes"
+                />
+                <div className={styles.sliderLabels}>
+                  <span>{TIME_MIN_SEC / 60}</span>
+                  <span>{TIME_MAX_SEC / 60}</span>
+                </div>
+              </>
+            )}
+          </Panel>
+
+          <Key className={styles.startBtn} onClick={startCustom}>
+            Start ›
+          </Key>
+        </div>
+      </Panel>
+    )
+  }
+
+  return (
+    <Panel className={styles.root}>
+      <TopBar label="Speed Run" onBack={onExit} />
+      <div className={styles.body}>
+        <ul className={styles.tiles}>
+          <li>
+            <Key className={styles.tile} onClick={() => onStart(SPRINT)}>
+              <span className={styles.tileTitle}>Sprint</span>
+              <span className={styles.tileBlurb}>10 solves</span>
+              <span className={styles.arrow}>›</span>
+            </Key>
+          </li>
+          <li>
+            <Key className={styles.tile} onClick={() => onStart(MARATHON)}>
+              <span className={styles.tileTitle}>Marathon</span>
+              <span className={styles.tileBlurb}>10 minutes</span>
+              <span className={styles.arrow}>›</span>
+            </Key>
+          </li>
+          <li>
+            <Key className={styles.tile} onClick={() => setVariant('custom')}>
+              <span className={styles.tileTitle}>Custom</span>
+              <span className={styles.tileBlurb}>Pick count or time</span>
+              <span className={styles.arrow}>›</span>
+            </Key>
+          </li>
+        </ul>
+      </div>
+    </Panel>
+  )
+}

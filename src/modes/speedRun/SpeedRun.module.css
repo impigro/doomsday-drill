@@ -1,0 +1,134 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 32rem;
+  margin: 0 auto;
+  width: 100%;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  overflow: hidden;
+}
+
+.game {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 0.85rem 1rem;
+  gap: 0.75rem;
+}
+
+.timerRow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 0.15rem;
+  gap: 0.5rem;
+  min-height: 1.1rem;
+}
+
+.timer {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--brass-bright);
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 8px rgba(230, 198, 132, 0.25);
+  justify-self: start;
+}
+
+.stepCount {
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  justify-self: center;
+}
+
+.timerTotal {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--brass);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  justify-self: end;
+}
+
+.progress {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.pip {
+  flex: 1;
+  height: 4px;
+  background: linear-gradient(180deg, var(--inset-top) 0%, var(--inset-bottom) 100%);
+  border-radius: 2px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+  transition: background 150ms ease, box-shadow 150ms ease;
+}
+
+.pipCorrect {
+  background: var(--brass);
+  box-shadow: 0 0 6px rgba(201, 163, 99, 0.4);
+}
+
+.pipWrong {
+  background: var(--wrong, #b85450);
+  box-shadow: 0 0 6px rgba(184, 84, 80, 0.4);
+}
+
+.pipActive {
+  background: var(--brass-bright);
+  box-shadow: 0 0 8px rgba(230, 198, 132, 0.6);
+}
+
+.timeBar {
+  height: 6px;
+  background: linear-gradient(180deg, var(--inset-top) 0%, var(--inset-bottom) 100%);
+  border-radius: 3px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.timeFill {
+  height: 100%;
+  background: var(--brass);
+  box-shadow: 0 0 6px rgba(201, 163, 99, 0.4);
+  transition: width 120ms linear;
+}
+
+.question {
+  text-align: center;
+  padding: 0 0.5rem;
+}
+
+.stepLabel {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.grid > .option:nth-child(7) {
+  grid-column: 2;
+}
+
+.option {
+  min-height: 60px;
+  font-size: 1rem;
+}
