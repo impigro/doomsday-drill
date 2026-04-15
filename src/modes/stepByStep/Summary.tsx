@@ -2,8 +2,8 @@ import type { Solution } from '@/engine/solve'
 import { DAYS } from '@/engine/dayOfWeek'
 import { Key } from '@/ui/Key'
 import { Panel } from '@/ui/Panel'
+import { formatElapsed } from '@/ui/formatTime'
 import { monthName, ordinal } from './formatDate'
-import { formatElapsed } from './formatTime'
 import styles from './Summary.module.css'
 
 type Props = {
