@@ -7,7 +7,7 @@ import { RangeSelector } from './RangeSelector'
 import type { RangeId } from './ranges'
 import styles from './Menu.module.css'
 
-export type ModeId = 'stepByStep' | 'speedRun' | 'challenge' | 'stepDrill'
+export type ModeId = 'stepByStep' | 'speedRun' | 'guided' | 'stepDrill'
 
 type ModeEntry = {
   id: ModeId
@@ -33,10 +33,10 @@ const MODES: ModeEntry[] = [
     available: true,
   },
   {
-    id: 'challenge',
+    id: 'guided',
     roman: 'III',
-    title: 'Challenge',
-    blurb: 'Timed. +5s correct, −5s wrong.',
+    title: 'Guided',
+    blurb: 'Learn the algorithm.',
     available: false,
   },
   {
