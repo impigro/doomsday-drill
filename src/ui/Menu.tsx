@@ -3,7 +3,6 @@ import { Cheatsheet } from './Cheatsheet'
 import { DateDisplay } from './DateDisplay'
 import { Key } from './Key'
 import { Panel } from './Panel'
-import { TopBar } from './TopBar'
 import {
   NORMAL_RANGE,
   WIDE_RANGE,
@@ -76,7 +75,15 @@ export function Menu({ onSelect }: Props) {
   return (
     <>
       <Panel className={styles.root}>
-        <TopBar label="Doomsday" onCheatsheet={() => setCheatsheetOpen(true)} />
+        <Key
+          icon
+          className={styles.cheatFab}
+          onClick={() => setCheatsheetOpen(true)}
+          aria-label="Cheatsheet"
+          title="Cheatsheet"
+        >
+          𝒾
+        </Key>
         <main className={styles.body}>
           <Panel variant="inset" className={styles.nameplate}>
             <p className={styles.nameplateSmall}>— No. 1 —</p>
