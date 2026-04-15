@@ -12,6 +12,27 @@ const CENTURY_ANCHORS: [string, string][] = [
   ['2000s / 2400s', 'Tuesday'],
 ]
 
+type MonthRow = {
+  month: string
+  doom: string
+  note?: string
+}
+
+const MONTH_DOOMS: MonthRow[] = [
+  { month: 'Jan', doom: '3', note: '4 leap' },
+  { month: 'Feb', doom: '28', note: '29 leap' },
+  { month: 'Mar', doom: '0', note: 'end of Feb' },
+  { month: 'Apr', doom: '4' },
+  { month: 'May', doom: '9' },
+  { month: 'Jun', doom: '6' },
+  { month: 'Jul', doom: '11' },
+  { month: 'Aug', doom: '8' },
+  { month: 'Sep', doom: '5' },
+  { month: 'Oct', doom: '10' },
+  { month: 'Nov', doom: '0', note: 'Oct 31' },
+  { month: 'Dec', doom: '12' },
+]
+
 export function Cheatsheet({ open, onClose }: Props) {
   const classes = [styles.overlay, open ? styles.open : ''].filter(Boolean).join(' ')
   return (
@@ -46,38 +67,25 @@ export function Cheatsheet({ open, onClose }: Props) {
           </section>
 
           <section className={styles.section}>
-            <h3 className={styles.sectionTitle}>Even Months</h3>
-            <p className={styles.mnemonic}>“I work at a factory.”</p>
+            <h3 className={styles.sectionTitle}>Month Doomsdays</h3>
+            <div className={styles.months}>
+              {MONTH_DOOMS.map((m) => (
+                <div key={m.month} className={styles.monthRow}>
+                  <span className={styles.monthName}>{m.month}</span>
+                  <span className={styles.monthDoom}>{m.doom}</span>
+                  <span className={styles.monthNote}>{m.note ?? ''}</span>
+                </div>
+              ))}
+            </div>
             <p className={styles.note}>
-              <span className={styles.hi}>4/4, 6/6, 8/8, 10/10, 12/12</span> — all doomsdays.
+              <span className={styles.hi}>0</span> = last day of the previous month
+              (Mar 0 = Feb 28/29, Nov 0 = Oct 31).
             </p>
-          </section>
-
-          <section className={styles.section}>
-            <h3 className={styles.sectionTitle}>Odd Months</h3>
-            <p className={styles.mnemonic}>“9-to-5 at the 7-Eleven.”</p>
             <p className={styles.note}>
-              <span className={styles.hi}>5/9, 9/5, 7/11, 11/7</span> — all doomsdays.
+              Even months pair up: <span className={styles.hi}>4/4, 6/6, 8/8, 10/10, 12/12</span>
+              . Odd months ride the <span className={styles.hi}>9-5 · 7-11</span>{' '}
+              (5/9, 9/5, 7/11, 11/7).
             </p>
-          </section>
-
-          <section className={styles.section}>
-            <h3 className={styles.sectionTitle}>Jan · Feb · Mar</h3>
-            <ul className={styles.list}>
-              <li>
-                <strong>Jan</strong>
-                3rd (common) · <span className={styles.hi}>4th (leap)</span>
-              </li>
-              <li>
-                <strong>Feb</strong>
-                28th (common) · <span className={styles.hi}>29th (leap)</span>
-              </li>
-              <li>
-                <strong>Mar</strong>
-                always the <span className={styles.hi}>7th</span>
-              </li>
-            </ul>
-            <p className={styles.note}>Bonus: Pi Day (3/14) is also a doomsday.</p>
           </section>
 
           <section className={styles.section}>
