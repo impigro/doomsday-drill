@@ -9,9 +9,11 @@ import type { SpeedRunConfig } from '@/modes/speedRun/config'
 import { StepDrill } from '@/modes/stepDrill/StepDrill'
 import { StepDrillSelect } from '@/modes/stepDrill/StepDrillSelect'
 import type { DrillKind } from '@/modes/stepDrill/drillQuestions'
+import { Guided } from '@/modes/guided/Guided'
 
 type Screen =
   | { kind: 'menu' }
+  | { kind: 'guided' }
   | { kind: 'stepByStep' }
   | { kind: 'speedRunSelect' }
   | { kind: 'speedRun'; config: SpeedRunConfig }
@@ -31,12 +33,17 @@ export default function App() {
         rangeId={rangeId}
         onRangeChange={setRangeId}
         onSelect={(mode) => {
-          if (mode === 'stepByStep') setScreen({ kind: 'stepByStep' })
+          if (mode === 'guided') setScreen({ kind: 'guided' })
+          else if (mode === 'stepByStep') setScreen({ kind: 'stepByStep' })
           else if (mode === 'speedRun') setScreen({ kind: 'speedRunSelect' })
           else if (mode === 'stepDrill') setScreen({ kind: 'stepDrillSelect' })
         }}
       />
     )
+  }
+
+  if (screen.kind === 'guided') {
+    return <Guided onExit={backToMenu} />
   }
 
   if (screen.kind === 'stepByStep') {

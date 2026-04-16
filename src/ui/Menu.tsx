@@ -20,25 +20,25 @@ type ModeEntry = {
 
 const MODES: ModeEntry[] = [
   {
-    id: 'stepByStep',
+    id: 'guided',
     roman: 'I',
+    title: 'Guided',
+    blurb: 'Learn the algorithm.',
+    available: true,
+  },
+  {
+    id: 'stepByStep',
+    roman: 'II',
     title: 'Step by Step',
     blurb: 'Guided solve through the algorithm.',
     available: true,
   },
   {
     id: 'speedRun',
-    roman: 'II',
+    roman: 'III',
     title: 'Speed Run',
     blurb: 'Pick the final day.',
     available: true,
-  },
-  {
-    id: 'guided',
-    roman: 'III',
-    title: 'Guided',
-    blurb: 'Learn the algorithm.',
-    available: false,
   },
   {
     id: 'stepDrill',
