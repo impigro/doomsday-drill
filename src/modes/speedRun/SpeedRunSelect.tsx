@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { useStats } from '@/hooks/useStats'
 import { Key } from '@/ui/Key'
 import { Panel } from '@/ui/Panel'
 import { RangeSelector } from '@/ui/RangeSelector'
 import type { RangeId } from '@/ui/ranges'
 import { TopBar } from '@/ui/TopBar'
+import { formatElapsed } from '@/ui/formatTime'
 import {
   COUNT_MAX,
   COUNT_MIN,
@@ -13,6 +15,7 @@ import {
   TIME_MIN_SEC,
 } from './config'
 import type { SpeedRunConfig } from './config'
+import { speedRunCountKey, speedRunTimeKey } from '@/state/stats'
 import styles from './SpeedRunSelect.module.css'
 
 type Props = {
@@ -31,6 +34,7 @@ export function SpeedRunSelect({
   onStart,
   onExit,
 }: Props) {
+  const { stats } = useStats()
   const [variant, setVariant] = useState<Variant>('menu')
   const [customKind, setCustomKind] = useState<CustomKind>('count')
   const [customCount, setCustomCount] = useState(20)
@@ -121,6 +125,19 @@ export function SpeedRunSelect({
     )
   }
 
+  const sprintBest = stats.bests.speedRunCount[speedRunCountKey(SPRINT.count, rangeId)]
+  const marathonBest = stats.bests.speedRunTime[speedRunTimeKey(MARATHON.seconds, rangeId)]
+
+  const sprintHint = sprintBest?.bestAllCorrectMs != null
+    ? `best: ${formatElapsed(sprintBest.bestAllCorrectMs)}`
+    : sprintBest?.bestCorrect
+      ? `best: ${sprintBest.bestCorrect}/${SPRINT.count}`
+      : null
+
+  const marathonHint = marathonBest
+    ? `best: ${marathonBest.bestSolves} solves`
+    : null
+
   return (
     <Panel className={styles.root}>
       <TopBar label="Speed Run" onBack={onExit} />
@@ -129,14 +146,20 @@ export function SpeedRunSelect({
           <li>
             <Key className={styles.tile} onClick={() => onStart(SPRINT)}>
               <span className={styles.tileTitle}>Sprint</span>
-              <span className={styles.tileBlurb}>10 solves</span>
+              <span className={styles.tileBlurb}>
+                10 solves
+                {sprintHint && <span className={styles.bestHint}> · {sprintHint}</span>}
+              </span>
               <span className={styles.arrow}>›</span>
             </Key>
           </li>
           <li>
             <Key className={styles.tile} onClick={() => onStart(MARATHON)}>
               <span className={styles.tileTitle}>Marathon</span>
-              <span className={styles.tileBlurb}>10 minutes</span>
+              <span className={styles.tileBlurb}>
+                10 minutes
+                {marathonHint && <span className={styles.bestHint}> · {marathonHint}</span>}
+              </span>
               <span className={styles.arrow}>›</span>
             </Key>
           </li>

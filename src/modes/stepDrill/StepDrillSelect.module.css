@@ -73,6 +73,11 @@
   font-weight: 400;
 }
 
+.bestHint {
+  color: var(--brass);
+  font-weight: 600;
+}
+
 .rangeGroup {
   margin-top: 0.5rem;
 }

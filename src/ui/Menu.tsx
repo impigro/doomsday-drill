@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Cheatsheet } from './Cheatsheet'
 import { DateDisplay } from './DateDisplay'
+import { History } from './History'
 import { Key } from './Key'
 import { Panel } from './Panel'
 import { RangeSelector } from './RangeSelector'
@@ -57,10 +58,20 @@ type Props = {
 export function Menu({ rangeId, onRangeChange, onSelect }: Props) {
   const today = new Date()
   const [cheatsheetOpen, setCheatsheetOpen] = useState(false)
+  const [historyOpen, setHistoryOpen] = useState(false)
 
   return (
     <>
       <Panel className={styles.root}>
+        <Key
+          icon
+          className={styles.historyFab}
+          onClick={() => setHistoryOpen(true)}
+          aria-label="History"
+          title="History"
+        >
+          ⏱
+        </Key>
         <Key
           icon
           className={styles.cheatFab}
@@ -111,6 +122,7 @@ export function Menu({ rangeId, onRangeChange, onSelect }: Props) {
         </main>
       </Panel>
       <Cheatsheet open={cheatsheetOpen} onClose={() => setCheatsheetOpen(false)} />
+      <History open={historyOpen} onClose={() => setHistoryOpen(false)} />
     </>
   )
 }

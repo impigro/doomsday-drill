@@ -12,6 +12,15 @@
   padding-right: env(safe-area-inset-right);
 }
 
+.historyFab {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 1rem);
+  left: calc(env(safe-area-inset-left) + 1rem);
+  z-index: 5;
+  color: var(--brass-bright);
+  font-size: 1rem;
+}
+
 .cheatFab {
   position: absolute;
   top: calc(env(safe-area-inset-top) + 1rem);

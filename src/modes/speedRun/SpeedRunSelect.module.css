@@ -178,6 +178,11 @@
   font-size: 0.95rem;
 }
 
+.bestHint {
+  color: var(--brass);
+  font-weight: 600;
+}
+
 .rangeGroup {
   margin-top: 0.5rem;
 }
