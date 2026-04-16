@@ -1,0 +1,83 @@
+.curvePanel {
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.curveTitle {
+  font-family: var(--font-serif);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin: 0;
+}
+
+.svg {
+  width: 100%;
+  height: 60px;
+}
+
+.line {
+  stroke: var(--brass-bright);
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.baseline {
+  stroke: var(--muted);
+  stroke-width: 0.4;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.curveLabels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+.decayPanel {
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.decayGrid {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr 1fr;
+  gap: 0.2rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.decayHead {
+  font-family: var(--font-serif);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.decayRow {
+  display: contents;
+}
+
+.decayIdx {
+  color: var(--muted);
+}
+
+.decayGain {
+  color: var(--brass-bright);
+}
+
+.decayPen {
+  color: #b06868;
+}

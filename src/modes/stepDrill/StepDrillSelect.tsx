@@ -16,7 +16,7 @@ type Props = {
   onExit: () => void
 }
 
-const KINDS: DrillKind[] = ['centuryAnchor', 'yearDoomsday', 'mixed']
+const KINDS: DrillKind[] = ['centuryAnchor', 'yearDoomsday', 'mixed', 'arithmetic']
 
 export function StepDrillSelect({
   rangeId,

@@ -7,6 +7,7 @@ import type { RangeId } from '@/ui/ranges'
 import { TopBar } from '@/ui/TopBar'
 import { formatElapsed } from '@/ui/formatTime'
 import {
+  CHALLENGE,
   COUNT_MAX,
   COUNT_MIN,
   MARATHON,
@@ -140,7 +141,7 @@ export function SpeedRunSelect({
 
   return (
     <Panel className={styles.root}>
-      <TopBar label="Speed Run" onBack={onExit} />
+      <TopBar label="Speed Trials" onBack={onExit} />
       <div className={styles.body}>
         <ul className={styles.tiles}>
           <li>
@@ -159,6 +160,15 @@ export function SpeedRunSelect({
               <span className={styles.tileBlurb}>
                 10 minutes
                 {marathonHint && <span className={styles.bestHint}> · {marathonHint}</span>}
+              </span>
+              <span className={styles.arrow}>›</span>
+            </Key>
+          </li>
+          <li>
+            <Key className={styles.tile} onClick={() => onStart(CHALLENGE)}>
+              <span className={styles.tileTitle}>Challenge</span>
+              <span className={styles.tileBlurb}>
+                Countdown with time decay
               </span>
               <span className={styles.arrow}>›</span>
             </Key>

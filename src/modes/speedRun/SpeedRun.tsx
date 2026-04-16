@@ -161,7 +161,7 @@ export function SpeedRun({ onExit, range, rangeId, config }: Props) {
       <>
         <Panel className={styles.root}>
           <TopBar
-            label="Speed Run"
+            label="Speed Trials"
             onBack={onExit}
             onCheatsheet={() => setCheatsheetOpen(true)}
           />
@@ -186,7 +186,7 @@ export function SpeedRun({ onExit, range, rangeId, config }: Props) {
     <>
       <Panel className={styles.root}>
         <TopBar
-          label="Speed Run"
+          label="Speed Trials"
           onBack={onExit}
           onCheatsheet={() => setCheatsheetOpen(true)}
         />

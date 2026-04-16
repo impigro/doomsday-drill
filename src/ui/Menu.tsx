@@ -9,6 +9,7 @@ import type { RangeId } from './ranges'
 import styles from './Menu.module.css'
 
 export type ModeId = 'stepByStep' | 'speedRun' | 'guided' | 'stepDrill'
+export type MenuAction = 'help' | 'settings' | 'audio'
 
 type ModeEntry = {
   id: ModeId
@@ -36,8 +37,8 @@ const MODES: ModeEntry[] = [
   {
     id: 'speedRun',
     roman: 'III',
-    title: 'Speed Run',
-    blurb: 'Pick the final day.',
+    title: 'Speed Trials',
+    blurb: 'Race the clock.',
     available: true,
   },
   {
@@ -52,10 +53,11 @@ const MODES: ModeEntry[] = [
 type Props = {
   rangeId: RangeId
   onRangeChange: (id: RangeId) => void
+  onHelp: () => void
   onSelect: (mode: ModeId) => void
 }
 
-export function Menu({ rangeId, onRangeChange, onSelect }: Props) {
+export function Menu({ rangeId, onRangeChange, onHelp, onSelect }: Props) {
   const today = new Date()
   const [cheatsheetOpen, setCheatsheetOpen] = useState(false)
   const [historyOpen, setHistoryOpen] = useState(false)
@@ -63,24 +65,41 @@ export function Menu({ rangeId, onRangeChange, onSelect }: Props) {
   return (
     <>
       <Panel className={styles.root}>
-        <Key
-          icon
-          className={styles.historyFab}
-          onClick={() => setHistoryOpen(true)}
-          aria-label="History"
-          title="History"
-        >
-          ⏱
-        </Key>
-        <Key
-          icon
-          className={styles.cheatFab}
-          onClick={() => setCheatsheetOpen(true)}
-          aria-label="Cheatsheet"
-          title="Cheatsheet"
-        >
-          𝒾
-        </Key>
+        <div className={styles.fabRow}>
+          <Key
+            icon
+            className={styles.fab}
+            onClick={() => setHistoryOpen(true)}
+            aria-label="History"
+            title="History"
+          >
+            ⏱
+          </Key>
+          <Key
+            icon
+            className={styles.fab}
+            onClick={() => setCheatsheetOpen(true)}
+            aria-label="Cheatsheet"
+            title="Cheatsheet"
+          >
+            𝒾
+          </Key>
+          <Key
+            icon
+            className={styles.fab}
+            onClick={onHelp}
+            aria-label="Help"
+            title="Help"
+          >
+            ?
+          </Key>
+          <Key icon className={styles.fab} disabled aria-label="Settings" title="Settings">
+            ⚙
+          </Key>
+          <Key icon className={styles.fab} disabled aria-label="Audio" title="Audio">
+            ♪
+          </Key>
+        </div>
         <main className={styles.body}>
           <Panel variant="inset" className={styles.nameplate}>
             <p className={styles.nameplateSmall}>— No. 1 —</p>

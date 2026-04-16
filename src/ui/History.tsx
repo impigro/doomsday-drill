@@ -37,7 +37,7 @@ function entryLabel(e: SessionEntry): { mode: string; detail: string } {
   }
   if (e.kind === 'speedRun') {
     return {
-      mode: 'Speed',
+      mode: 'Trial',
       detail: `${e.correct}/${e.total} · ${configLabel(e.config)}`,
     }
   }

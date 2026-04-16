@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Menu } from '@/ui/Menu'
+import { Help } from '@/ui/Help'
 import { rangeFromId } from '@/ui/ranges'
 import type { RangeId } from '@/ui/ranges'
 import { StepByStep } from '@/modes/stepByStep/StepByStep'
 import { SpeedRun } from '@/modes/speedRun/SpeedRun'
 import { SpeedRunSelect } from '@/modes/speedRun/SpeedRunSelect'
+import { Challenge } from '@/modes/speedRun/Challenge'
 import type { SpeedRunConfig } from '@/modes/speedRun/config'
 import { StepDrill } from '@/modes/stepDrill/StepDrill'
 import { StepDrillSelect } from '@/modes/stepDrill/StepDrillSelect'
@@ -13,10 +15,12 @@ import { Guided } from '@/modes/guided/Guided'
 
 type Screen =
   | { kind: 'menu' }
+  | { kind: 'help' }
   | { kind: 'guided' }
   | { kind: 'stepByStep' }
   | { kind: 'speedRunSelect' }
   | { kind: 'speedRun'; config: SpeedRunConfig }
+  | { kind: 'challenge' }
   | { kind: 'stepDrillSelect' }
   | { kind: 'stepDrill'; drillKind: DrillKind }
 
@@ -32,6 +36,7 @@ export default function App() {
       <Menu
         rangeId={rangeId}
         onRangeChange={setRangeId}
+        onHelp={() => setScreen({ kind: 'help' })}
         onSelect={(mode) => {
           if (mode === 'guided') setScreen({ kind: 'guided' })
           else if (mode === 'stepByStep') setScreen({ kind: 'stepByStep' })
@@ -40,6 +45,10 @@ export default function App() {
         }}
       />
     )
+  }
+
+  if (screen.kind === 'help') {
+    return <Help onExit={backToMenu} />
   }
 
   if (screen.kind === 'guided') {
@@ -56,7 +65,10 @@ export default function App() {
         rangeId={rangeId}
         onRangeChange={setRangeId}
         onExit={backToMenu}
-        onStart={(config) => setScreen({ kind: 'speedRun', config })}
+        onStart={(config) => {
+          if (config.kind === 'challenge') setScreen({ kind: 'challenge' })
+          else setScreen({ kind: 'speedRun', config })
+        }}
       />
     )
   }
@@ -67,6 +79,16 @@ export default function App() {
         range={range}
         rangeId={rangeId}
         config={screen.config}
+        onExit={() => setScreen({ kind: 'speedRunSelect' })}
+      />
+    )
+  }
+
+  if (screen.kind === 'challenge') {
+    return (
+      <Challenge
+        range={range}
+        rangeId={rangeId}
         onExit={() => setScreen({ kind: 'speedRunSelect' })}
       />
     )
