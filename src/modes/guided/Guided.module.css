@@ -42,6 +42,8 @@
 .progress {
   display: flex;
   gap: 0.3rem;
+  flex: 1;
+  margin-right: 0.75rem;
 }
 
 .pip {
@@ -63,6 +65,40 @@
   box-shadow: 0 0 8px rgba(230, 198, 132, 0.6);
 }
 
+/* ── given chips ───────────────────────────────────────────────────── */
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--brass);
+  border-radius: 999px;
+  background: rgba(201, 163, 99, 0.08);
+}
+
+.chipLabel {
+  font-family: var(--font-serif);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.chipValue {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--brass-bright);
+  font-weight: 600;
+}
+
 /* ── question area ─────────────────────────────────────────────────── */
 
 .question {
@@ -80,66 +116,199 @@
 }
 
 .prompt {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 500;
   margin: 0;
   line-height: 1.35;
   color: var(--fg);
 }
 
-/* ── arithmetic card ───────────────────────────────────────────────── */
+/* ── notebook ──────────────────────────────────────────────────────── */
 
-.arithmeticCard {
-  background: linear-gradient(180deg, var(--inset-top) 0%, var(--inset-bottom) 100%);
-  border: 1px solid var(--line-dark);
-  border-radius: 6px;
-  padding: 0.65rem 0.85rem;
-  transition: opacity 200ms ease;
+.notebook {
+  /* Lined paper with a warm parchment tint and a red margin rule. */
+  background-color: #f4ecd8;
+  background-image:
+    linear-gradient(90deg, transparent 2.05rem, rgba(200, 60, 60, 0.35) 2.05rem, rgba(200, 60, 60, 0.35) 2.1rem, transparent 2.1rem),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 1.5rem,
+      rgba(70, 90, 140, 0.28) 1.5rem,
+      rgba(70, 90, 140, 0.28) calc(1.5rem + 1px)
+    );
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+  color: #1b2540;
+  /* Consistent footprint regardless of content length — scroll inside. */
+  height: 14rem;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
-.arithmeticToggle {
+.notebookInner {
+  padding: 0.75rem 0.85rem 1rem 2.55rem;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  cursor: pointer;
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--muted);
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 100%;
+}
+
+.showAnswerBtn {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  background: transparent;
+  border: 1px dashed rgba(122, 31, 31, 0.65);
+  border-radius: 4px;
+  padding: 0.45rem 0.75rem;
+  color: #7a1f1f;
   font-family: var(--font-serif);
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-style: italic;
+  font-size: 0.88rem;
+  cursor: pointer;
+  letter-spacing: 0.02em;
 }
 
-.toggleIcon {
-  font-size: 0.65rem;
-  transition: transform 200ms ease;
+.showAnswerBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
-.toggleIconOpen {
-  transform: rotate(90deg);
-}
-
-.arithmeticLines {
-  margin: 0.45rem 0 0;
+.workingLines {
+  margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
 }
 
-.arithmeticLine {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--brass);
-  line-height: 1.55;
+.workingLine {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.5rem; /* aligns with ruling */
+  color: #1b2540;
   letter-spacing: 0.01em;
 }
 
-/* ── answer grids ──────────────────────────────────────────────────── */
+/* ── month mnemonic sub-block ──────────────────────────────────────── */
+
+.monthToggle,
+.altToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0.5rem;
+  cursor: pointer;
+  background: transparent;
+  border: 1px dashed rgba(27, 37, 64, 0.45);
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  color: #1b2540;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.altToggle {
+  font-size: 0.82rem;
+  padding: 0.35rem 0.65rem;
+  margin-top: 0.25rem;
+}
+
+.monthToggleIcon {
+  font-size: 0.85rem;
+  transition: transform 180ms ease;
+}
+
+.iconOpen {
+  transform: rotate(90deg);
+}
+
+.monthBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.2rem 0;
+}
+
+.monthHead {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.5rem;
+  color: #1b2540;
+}
+
+.monthDate {
+  font-weight: 700;
+  color: #7a1f1f;
+}
+
+.monthPrimary,
+.monthNote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.5rem;
+  color: #1b2540;
+}
+
+.monthNote {
+  color: rgba(27, 37, 64, 0.7);
+}
+
+.altList {
+  margin: 0.25rem 0 0;
+  padding: 0 0 0 0.5rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.altLine {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.85rem;
+  line-height: 1.5rem;
+  color: rgba(27, 37, 64, 0.8);
+}
+
+/* ── answer reveal ─────────────────────────────────────────────────── */
+
+.answerReveal {
+  margin-top: 0.35rem;
+  padding: 0.6rem 0.85rem;
+  border-top: 2px solid rgba(122, 31, 31, 0.55);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.answerLabel {
+  font-family: var(--font-serif);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(27, 37, 64, 0.7);
+}
+
+.answerValue {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #7a1f1f;
+  letter-spacing: 0.02em;
+}
+
+/* ── day picker ────────────────────────────────────────────────────── */
 
 .dayGrid {
   display: grid;
@@ -151,30 +320,27 @@
   grid-column: 2;
 }
 
-.numberGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.55rem;
-}
-
 .option {
   min-height: 56px;
   font-size: 1rem;
 }
 
-/* ── hint on wrong answer ──────────────────────────────────────────── */
+/* ── actions ───────────────────────────────────────────────────────── */
 
-.hint {
-  text-align: center;
-  font-family: var(--font-serif);
-  font-size: 0.82rem;
-  font-style: italic;
-  color: var(--muted);
-  margin: 0;
-  min-height: 1.2rem;
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 1px;
 }
 
-/* ── summary ───────────────────────────────────────────────────────── */
+.action {
+  min-height: 56px;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+/* ── summary (unchanged from before) ───────────────────────────────── */
 
 .summary {
   flex: 1;
