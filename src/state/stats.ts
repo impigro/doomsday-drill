@@ -117,6 +117,7 @@ function applyStepByStep(bests: Bests, s: StepByStepSession): Bests {
 }
 
 function applySpeedRun(bests: Bests, s: SpeedRunSession): Bests {
+  if (s.config.kind === 'challenge') return bests
   if (s.config.kind === 'count') {
     const key = speedRunCountKey(s.config.count, s.rangeId)
     const prev =

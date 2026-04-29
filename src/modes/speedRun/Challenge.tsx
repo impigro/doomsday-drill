@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { DayIndex } from '@/engine/dayOfWeek'
 import { solve } from '@/engine/solve'
-import type { Solution } from '@/engine/solve'
 import { randomDate } from '@/engine/randomDate'
 import type { YearRange } from '@/engine/randomDate'
+import { playSound } from '@/audio/sounds'
 import { Cheatsheet } from '@/ui/Cheatsheet'
 import { DateDisplay } from '@/ui/DateDisplay'
 import { Key } from '@/ui/Key'
@@ -89,6 +89,7 @@ export function Challenge({ onExit, range, rangeId }: Props) {
     (value: DayIndex) => {
       if (phase !== 'answering') return
       const correct = value === solution.dayOfWeek
+      playSound(correct ? 'correct' : 'wrong')
       const turn = turnRef.current
       const gain = CHALLENGE_GAIN_SEC * Math.pow(CHALLENGE_DECAY, turn)
       const penalty = CHALLENGE_PENALTY_SEC * Math.pow(CHALLENGE_DECAY, turn)
@@ -221,6 +222,7 @@ export function Challenge({ onExit, range, rangeId }: Props) {
                   key={value}
                   className={styles.option}
                   tone={tone}
+                  silent
                   onClick={() => handlePick(value)}
                   disabled={phase !== 'answering'}
                   aria-pressed={isPicked}

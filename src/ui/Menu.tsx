@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { useMuted } from '@/hooks/useMuted'
 import { Cheatsheet } from './Cheatsheet'
 import { DateDisplay } from './DateDisplay'
+import { Heptanum } from './Heptanum'
 import { History } from './History'
 import { Key } from './Key'
 import { Panel } from './Panel'
@@ -13,7 +15,7 @@ export type MenuAction = 'help' | 'settings' | 'audio'
 
 type ModeEntry = {
   id: ModeId
-  roman: string
+  value: number
   title: string
   blurb: string
   available: boolean
@@ -22,28 +24,28 @@ type ModeEntry = {
 const MODES: ModeEntry[] = [
   {
     id: 'guided',
-    roman: 'I',
+    value: 1,
     title: 'Guided',
     blurb: 'Learn the algorithm.',
     available: true,
   },
   {
     id: 'stepByStep',
-    roman: 'II',
-    title: 'Step by Step',
-    blurb: 'Guided solve through the algorithm.',
+    value: 2,
+    title: 'Three Steps',
+    blurb: 'Solve the algorithm in three steps.',
     available: true,
   },
   {
     id: 'speedRun',
-    roman: 'III',
+    value: 3,
     title: 'Speed Trials',
     blurb: 'Race the clock.',
     available: true,
   },
   {
     id: 'stepDrill',
-    roman: 'IV',
+    value: 4,
     title: 'Step Drill',
     blurb: 'Grind a single step.',
     available: true,
@@ -61,48 +63,60 @@ export function Menu({ rangeId, onRangeChange, onHelp, onSelect }: Props) {
   const today = new Date()
   const [cheatsheetOpen, setCheatsheetOpen] = useState(false)
   const [historyOpen, setHistoryOpen] = useState(false)
+  const { muted, toggle: toggleMute } = useMuted()
 
   return (
     <>
       <Panel className={styles.root}>
         <div className={styles.fabRow}>
           <Key
-            icon
             className={styles.fab}
             onClick={() => setHistoryOpen(true)}
             aria-label="History"
             title="History"
           >
-            ⏱
+            <span className={styles.fabIcon}>⏱</span>
+            <span className={styles.fabLabel}>History</span>
           </Key>
           <Key
-            icon
             className={styles.fab}
             onClick={() => setCheatsheetOpen(true)}
             aria-label="Cheatsheet"
             title="Cheatsheet"
           >
-            𝒾
+            <span className={styles.fabIcon}>✎</span>
+            <span className={`${styles.fabLabel} ${styles.fabLabelTwoLine}`}>
+              Cheat
+              <br />
+              Sheet
+            </span>
           </Key>
           <Key
-            icon
             className={styles.fab}
             onClick={onHelp}
             aria-label="Help"
             title="Help"
           >
-            ?
+            <span className={styles.fabIcon}>?</span>
+            <span className={styles.fabLabel}>Help</span>
           </Key>
-          <Key icon className={styles.fab} disabled aria-label="Settings" title="Settings">
-            ⚙
+          <Key className={styles.fab} disabled aria-label="Settings" title="Settings">
+            <span className={styles.fabIcon}>⚙</span>
+            <span className={styles.fabLabel}>Config</span>
           </Key>
-          <Key icon className={styles.fab} disabled aria-label="Audio" title="Audio">
+          <Key
+            icon
+            className={`${styles.fab} ${styles.fabAudio}`}
+            onClick={toggleMute}
+            aria-label={muted ? 'Unmute audio' : 'Mute audio'}
+            title={muted ? 'Unmute' : 'Mute'}
+            style={muted ? { opacity: 0.4 } : undefined}
+          >
             ♪
           </Key>
         </div>
         <main className={styles.body}>
           <Panel variant="inset" className={styles.nameplate}>
-            <p className={styles.nameplateSmall}>— No. 1 —</p>
             <p className={styles.nameplateName}>Doomsday Drill</p>
             <p className={styles.nameplateSub}>a calendar reckoner</p>
           </Panel>
@@ -122,7 +136,7 @@ export function Menu({ rangeId, onRangeChange, onHelp, onSelect }: Props) {
                   disabled={!m.available}
                   onClick={() => m.available && onSelect(m.id)}
                 >
-                  <span className={styles.num}>{m.roman}</span>
+                  <Heptanum value={m.value} className={styles.num} />
                   <span className={styles.modeBody}>
                     <span className={styles.modeName}>{m.title}</span>
                     <span className={styles.modeDesc}>{m.blurb}</span>

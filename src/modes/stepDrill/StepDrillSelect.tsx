@@ -1,4 +1,5 @@
 import { useStats } from '@/hooks/useStats'
+import { Heptanum } from '@/ui/Heptanum'
 import { Key } from '@/ui/Key'
 import { Panel } from '@/ui/Panel'
 import { RangeSelector } from '@/ui/RangeSelector'
@@ -31,7 +32,7 @@ export function StepDrillSelect({
       <TopBar label="Step Drill" onBack={onExit} />
       <div className={styles.body}>
         <ul className={styles.tiles}>
-          {KINDS.map((kind) => {
+          {KINDS.map((kind, i) => {
             const best = stats.bests.stepDrill[stepDrillKey(kind, rangeId)]
             const hint = best?.bestStreak
               ? `best streak: ${best.bestStreak}`
@@ -39,6 +40,7 @@ export function StepDrillSelect({
             return (
               <li key={kind}>
                 <Key className={styles.tile} onClick={() => onStart(kind)}>
+                  <Heptanum value={i + 1} className={styles.num} />
                   <span className={styles.tileTitle}>{DRILL_KIND_LABEL[kind]}</span>
                   <span className={styles.tileBlurb}>
                     {DRILL_KIND_BLURB[kind]}

@@ -2,7 +2,7 @@ import { DAYS } from '@/engine/dayOfWeek'
 import { Key } from '@/ui/Key'
 import { Panel } from '@/ui/Panel'
 import { formatElapsed } from '@/ui/formatTime'
-import type { SpeedRunConfig } from './config'
+import type { FinishableConfig } from './config'
 import { configLabel } from './config'
 import type { RoundResult } from './SpeedRun'
 import styles from './Summary.module.css'
@@ -14,7 +14,7 @@ const MONTH_ABBR = [
 
 type Props = {
   results: RoundResult[]
-  config: SpeedRunConfig
+  config: FinishableConfig
   onNext: () => void
 }
 

@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { playSound } from '@/audio/sounds'
 import styles from './Cheatsheet.module.css'
 
 type Props = {
@@ -38,6 +40,9 @@ const LEAP_ROWS: LeapRow[] = [
 ]
 
 export function Cheatsheet({ open, onClose }: Props) {
+  useEffect(() => {
+    if (open) playSound('page')
+  }, [open])
   const classes = [styles.overlay, open ? styles.open : ''].filter(Boolean).join(' ')
   return (
     <div

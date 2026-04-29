@@ -3,6 +3,7 @@ import type { DayIndex } from '@/engine/dayOfWeek'
 import { solve } from '@/engine/solve'
 import { randomDate } from '@/engine/randomDate'
 import type { YearRange } from '@/engine/randomDate'
+import { playSound } from '@/audio/sounds'
 import { Cheatsheet } from '@/ui/Cheatsheet'
 import { DateDisplay } from '@/ui/DateDisplay'
 import { Key } from '@/ui/Key'
@@ -135,9 +136,11 @@ export function StepByStep({ onExit, range, rangeId }: Props) {
     if (!question.valid.has(value)) return
     if (wrong.has(value)) return
     if (value === question.answer) {
+      playSound('correct')
       setLastCorrect(value)
       setPhase('correct')
     } else {
+      playSound('wrong')
       setWrong((prev) => {
         const next = new Set(prev)
         next.add(value)
@@ -151,7 +154,7 @@ export function StepByStep({ onExit, range, rangeId }: Props) {
     <>
       <Panel className={styles.root}>
         <TopBar
-          label="Step by Step"
+          label="Three Steps"
           onBack={onExit}
           onCheatsheet={() => setCheatsheetOpen(true)}
         />
@@ -213,6 +216,7 @@ export function StepByStep({ onExit, range, rangeId }: Props) {
                   key={value}
                   className={styles.option}
                   tone={tone}
+                  silent
                   onClick={() => handlePick(value)}
                   disabled={!isValid || isWrong || phase === 'correct'}
                   aria-pressed={isSelected}

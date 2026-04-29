@@ -29,6 +29,8 @@ export type DrillQuestion = {
   prompt: string
   answer: DayIndex
   valid: ReadonlySet<DayIndex>
+  /** Century number (e.g. 19 for the 1900s). Set for centuryAnchor questions. */
+  century?: number
 }
 
 function nextArithmeticQuestion(
@@ -54,21 +56,34 @@ export function nextQuestion(
   kind: DrillKind,
   range?: YearRange,
   rng: () => number = Math.random,
+  prev?: DrillQuestion,
 ): DrillQuestion {
   if (kind === 'arithmetic') return nextArithmeticQuestion(rng)
 
   const step: DrillStep =
     kind === 'mixed' ? (rng() < 0.5 ? 'centuryAnchor' : 'yearDoomsday') : kind
-  const { year } = randomDate(range, rng)
+
   if (step === 'centuryAnchor') {
-    const century = Math.floor(year / 100)
+    // Reroll if the drawn century matches the previous centuryAnchor question —
+    // consecutive repeats feel like dead questions in a drill.
+    const avoid = prev?.step === 'centuryAnchor' ? prev.century : undefined
+    let year = 0
+    let century = 0
+    for (let tries = 0; tries < 10; tries++) {
+      year = randomDate(range, rng).year
+      century = Math.floor(year / 100)
+      if (avoid === undefined || century !== avoid) break
+    }
     return {
       step,
       prompt: `Anchor day for the ${century}00s?`,
       answer: centuryAnchor(year),
       valid: ANCHOR_DAYS,
+      century,
     }
   }
+
+  const { year } = randomDate(range, rng)
   return {
     step,
     prompt: `Doomsday for ${year}?`,

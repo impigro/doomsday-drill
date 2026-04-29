@@ -120,8 +120,8 @@ export function Help({ onExit }: Props) {
               as you go.
             </li>
             <li>
-              <strong>Step by Step</strong> — Solve a full date, one step at a
-              time, with no peeking.
+              <strong>Three Steps</strong> — Solve a full date in three steps,
+              with no peeking.
             </li>
             <li>
               <strong>Speed Trials</strong> — Race against the clock or a solve

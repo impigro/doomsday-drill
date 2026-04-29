@@ -7,7 +7,7 @@ import { StepByStep } from '@/modes/stepByStep/StepByStep'
 import { SpeedRun } from '@/modes/speedRun/SpeedRun'
 import { SpeedRunSelect } from '@/modes/speedRun/SpeedRunSelect'
 import { Challenge } from '@/modes/speedRun/Challenge'
-import type { SpeedRunConfig } from '@/modes/speedRun/config'
+import type { FinishableConfig } from '@/modes/speedRun/config'
 import { StepDrill } from '@/modes/stepDrill/StepDrill'
 import { StepDrillSelect } from '@/modes/stepDrill/StepDrillSelect'
 import type { DrillKind } from '@/modes/stepDrill/drillQuestions'
@@ -19,14 +19,14 @@ type Screen =
   | { kind: 'guided' }
   | { kind: 'stepByStep' }
   | { kind: 'speedRunSelect' }
-  | { kind: 'speedRun'; config: SpeedRunConfig }
+  | { kind: 'speedRun'; config: FinishableConfig }
   | { kind: 'challenge' }
   | { kind: 'stepDrillSelect' }
   | { kind: 'stepDrill'; drillKind: DrillKind }
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>({ kind: 'menu' })
-  const [rangeId, setRangeId] = useState<RangeId>('normal')
+  const [rangeId, setRangeId] = useState<RangeId>('wide')
 
   const backToMenu = () => setScreen({ kind: 'menu' })
   const range = rangeFromId(rangeId)

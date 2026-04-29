@@ -1,52 +1,153 @@
 .well {
+  position: relative;
   display: flex;
-  gap: 0.5rem;
+  gap: min(0.5rem, 1.5vw);
   justify-content: center;
-  padding: 0.65rem;
+  align-items: center;
+  padding: 0.65rem min(1.5rem, 4vw);
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  box-sizing: border-box;
 }
 
 .menu {
-  padding: 0.75rem;
-  gap: 0.4rem;
+  padding: 0.9rem min(1.75rem, 4.5vw);
+  gap: min(0.55rem, 1.6vw);
 }
 
 .flap {
+  position: relative;
+  z-index: 1;
   flex: 0 0 auto;
 }
 
 .day {
-  width: 82px;
-  height: 108px;
-  font-size: 3.8rem;
+  width: min(72px, 17vw);
+  height: min(108px, 25.5vw);
+  font-size: min(3.4rem, 8vw);
 }
 
 .mo {
-  width: 78px;
-  height: 108px;
-  font-size: 1.75rem;
-  letter-spacing: 0.05em;
+  width: min(108px, 25vw);
+  height: min(108px, 25.5vw);
+  font-size: min(2.25rem, 5.3vw);
+  letter-spacing: 0.04em;
 }
 
 .yr {
-  width: 92px;
-  height: 108px;
-  font-size: 1.35rem;
+  width: min(108px, 25vw);
+  height: min(108px, 25.5vw);
+  font-size: min(2.1rem, 4.9vw);
 }
 
 .menu .day {
-  width: 56px;
-  height: 76px;
-  font-size: 2.4rem;
+  width: min(84px, 19vw);
+  height: min(116px, 27vw);
+  font-size: min(3.6rem, 8.6vw);
 }
 
 .menu .mo {
-  width: 56px;
-  height: 76px;
-  font-size: 1.2rem;
+  width: min(124px, 28vw);
+  height: min(116px, 27vw);
+  font-size: min(2.35rem, 5.4vw);
 }
 
 .menu .yr {
-  width: 78px;
-  height: 76px;
-  font-size: 1.2rem;
+  width: min(124px, 28vw);
+  height: min(116px, 27vw);
+  font-size: min(2.2rem, 5vw);
+}
+
+/* Roller — horizontal cylinder sitting behind the flap row.
+   Extends past the flap edges so axle pins poke out. */
+.roller {
+  position: absolute;
+  top: 50%;
+  left: 0.4rem;
+  right: 0.4rem;
+  height: 62%;
+  transform: translateY(-50%);
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    /* gear-ridge overlay — thin dark horizontal lines across the sheen */
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 5px,
+      rgba(0, 0, 0, 0.22) 5px,
+      rgba(0, 0, 0, 0.22) 6px
+    ),
+    linear-gradient(
+      180deg,
+      #2a1d0e 0%,
+      #5a4226 8%,
+      #8a6a3e 22%,
+      #c8a570 40%,
+      #efd9a8 52%,
+      #c8a570 62%,
+      #8a6a3e 78%,
+      #4a3520 92%,
+      #1e1408 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 230, 180, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* Axle pins — small dark nubs poking out each end, rendered BEHIND the
+   cylinder so the cylinder's end caps hide the inner edge of the pin. */
+.pinLeft,
+.pinRight {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 22%;
+  transform: translateY(-50%);
+  background: radial-gradient(
+    ellipse at 30% 40%,
+    #4a3a22 0%,
+    #1a1108 60%,
+    #0a0604 100%
+  );
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 160, 0.2),
+    0 1px 2px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pinLeft { left: -6px; }
+.pinRight { right: -6px; }
+
+.menu .roller {
+  height: 66%;
+  left: 0.55rem;
+  right: 0.55rem;
+}
+
+.menu .pinLeft,
+.menu .pinRight {
+  width: 20px;
+}
+
+/* Spin-in — plays when roller remounts (date change). Shifts the sheen
+   band across the cylinder to suggest rotation. */
+.roller {
+  background-size: 100% 220%;
+  background-position: 50% 50%;
+  animation: roller-spin 640ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes roller-spin {
+  0%   { background-position: 50% 0%; }
+  100% { background-position: 50% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roller { animation: none; }
 }

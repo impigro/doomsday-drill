@@ -3,9 +3,12 @@ export type SpeedRunConfig =
   | { kind: 'time'; seconds: number }
   | { kind: 'challenge' }
 
-export const SPRINT: SpeedRunConfig = { kind: 'count', count: 10 }
-export const MARATHON: SpeedRunConfig = { kind: 'time', seconds: 600 }
-export const CHALLENGE: SpeedRunConfig = { kind: 'challenge' }
+/** Configs handled by the count/time SpeedRun loop. Challenge has its own component. */
+export type FinishableConfig = Exclude<SpeedRunConfig, { kind: 'challenge' }>
+
+export const SPRINT = { kind: 'count', count: 10 } as const satisfies SpeedRunConfig
+export const MARATHON = { kind: 'time', seconds: 600 } as const satisfies SpeedRunConfig
+export const CHALLENGE = { kind: 'challenge' } as const satisfies SpeedRunConfig
 
 export const CHALLENGE_START_SEC = 300
 export const CHALLENGE_GAIN_SEC = 30

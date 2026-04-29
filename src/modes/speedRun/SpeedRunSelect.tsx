@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useStats } from '@/hooks/useStats'
+import { Heptanum } from '@/ui/Heptanum'
 import { Key } from '@/ui/Key'
 import { Panel } from '@/ui/Panel'
 import { RangeSelector } from '@/ui/RangeSelector'
@@ -146,6 +147,7 @@ export function SpeedRunSelect({
         <ul className={styles.tiles}>
           <li>
             <Key className={styles.tile} onClick={() => onStart(SPRINT)}>
+              <Heptanum value={1} className={styles.num} />
               <span className={styles.tileTitle}>Sprint</span>
               <span className={styles.tileBlurb}>
                 10 solves
@@ -156,6 +158,7 @@ export function SpeedRunSelect({
           </li>
           <li>
             <Key className={styles.tile} onClick={() => onStart(MARATHON)}>
+              <Heptanum value={2} className={styles.num} />
               <span className={styles.tileTitle}>Marathon</span>
               <span className={styles.tileBlurb}>
                 10 minutes
@@ -166,6 +169,7 @@ export function SpeedRunSelect({
           </li>
           <li>
             <Key className={styles.tile} onClick={() => onStart(CHALLENGE)}>
+              <Heptanum value={3} className={styles.num} />
               <span className={styles.tileTitle}>Challenge</span>
               <span className={styles.tileBlurb}>
                 Countdown with time decay
@@ -175,6 +179,7 @@ export function SpeedRunSelect({
           </li>
           <li>
             <Key className={styles.tile} onClick={() => setVariant('custom')}>
+              <Heptanum value={4} className={styles.num} />
               <span className={styles.tileTitle}>Custom</span>
               <span className={styles.tileBlurb}>Pick count or time</span>
               <span className={styles.arrow}>›</span>

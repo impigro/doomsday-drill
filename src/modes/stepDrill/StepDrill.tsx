@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { DayIndex } from '@/engine/dayOfWeek'
 import type { YearRange } from '@/engine/randomDate'
+import { playSound } from '@/audio/sounds'
 import { Cheatsheet } from '@/ui/Cheatsheet'
 import { Key } from '@/ui/Key'
 import { Panel } from '@/ui/Panel'
@@ -52,7 +53,7 @@ export function StepDrill({ kind, onExit, range, rangeId }: Props) {
     const wasCorrect = picked === question.answer
     const delay = wasCorrect ? CORRECT_REVEAL_MS : WRONG_REVEAL_MS
     const t = setTimeout(() => {
-      setQuestion(nextQuestion(kind, range))
+      setQuestion((prev) => nextQuestion(kind, range, Math.random, prev))
       setPicked(null)
       setPhase('answering')
     }, delay)
@@ -64,6 +65,7 @@ export function StepDrill({ kind, onExit, range, rangeId }: Props) {
       if (phase !== 'answering') return
       if (!question.valid.has(value)) return
       const correct = value === question.answer
+      playSound(correct ? 'correct' : 'wrong')
       setPicked(value)
       setTotalSolves((n) => n + 1)
       if (correct) {
@@ -161,6 +163,7 @@ export function StepDrill({ kind, onExit, range, rangeId }: Props) {
                   key={value}
                   className={styles.option}
                   tone={tone}
+                  silent
                   onClick={() => handlePick(value)}
                   disabled={!isValid || phase !== 'answering'}
                   aria-pressed={isPicked}

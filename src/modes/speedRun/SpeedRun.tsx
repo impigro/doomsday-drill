@@ -4,6 +4,7 @@ import { solve } from '@/engine/solve'
 import type { Solution } from '@/engine/solve'
 import { randomDate } from '@/engine/randomDate'
 import type { YearRange } from '@/engine/randomDate'
+import { playSound } from '@/audio/sounds'
 import { Cheatsheet } from '@/ui/Cheatsheet'
 import { DateDisplay } from '@/ui/DateDisplay'
 import { Key } from '@/ui/Key'
@@ -12,7 +13,7 @@ import { TopBar } from '@/ui/TopBar'
 import { formatElapsed } from '@/ui/formatTime'
 import type { RangeId } from '@/ui/ranges'
 import { useStats } from '@/hooks/useStats'
-import type { SpeedRunConfig } from './config'
+import type { FinishableConfig } from './config'
 import { Summary } from './Summary'
 import styles from './SpeedRun.module.css'
 
@@ -42,7 +43,7 @@ type Props = {
   onExit: () => void
   range?: YearRange
   rangeId: RangeId
-  config: SpeedRunConfig
+  config: FinishableConfig
 }
 
 export function SpeedRun({ onExit, range, rangeId, config }: Props) {
@@ -112,6 +113,7 @@ export function SpeedRun({ onExit, range, rangeId, config }: Props) {
       if (phase !== 'answering') return
       const elapsed = Date.now() - roundStart
       const correct = value === solution.dayOfWeek
+      playSound(correct ? 'correct' : 'wrong')
       setPicked(value)
       setRoundElapsed(elapsed)
       setResults((prev) => [
@@ -266,6 +268,7 @@ export function SpeedRun({ onExit, range, rangeId, config }: Props) {
                   key={value}
                   className={styles.option}
                   tone={tone}
+                  silent
                   onClick={() => handlePick(value)}
                   disabled={phase !== 'answering'}
                   aria-pressed={isPicked}

@@ -1,3 +1,4 @@
+import { useMuted } from '@/hooks/useMuted'
 import { Key } from './Key'
 import styles from './TopBar.module.css'
 
@@ -8,6 +9,7 @@ type Props = {
 }
 
 export function TopBar({ label, onBack, onCheatsheet }: Props) {
+  const { muted, toggle: toggleMute } = useMuted()
   return (
     <header className={styles.bar}>
       <span className={styles.slot}>
@@ -18,7 +20,7 @@ export function TopBar({ label, onBack, onCheatsheet }: Props) {
         ) : null}
       </span>
       <span className={styles.label}>— {label} —</span>
-      <span className={styles.slot}>
+      <span className={styles.slotEnd}>
         <Key
           icon
           className={styles.cheat}
@@ -26,7 +28,17 @@ export function TopBar({ label, onBack, onCheatsheet }: Props) {
           aria-label="Cheatsheet"
           title="Cheatsheet"
         >
-          𝒾
+          ✎
+        </Key>
+        <Key
+          icon
+          className={styles.audio}
+          onClick={toggleMute}
+          aria-label={muted ? 'Unmute audio' : 'Mute audio'}
+          title={muted ? 'Unmute' : 'Mute'}
+          style={muted ? { opacity: 0.4 } : undefined}
+        >
+          ♪
         </Key>
       </span>
     </header>

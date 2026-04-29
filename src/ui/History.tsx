@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { playSound } from '@/audio/sounds'
 import { useStats } from '@/hooks/useStats'
 import { formatElapsed } from '@/ui/formatTime'
 import { RANGES } from '@/ui/ranges'
@@ -51,6 +52,9 @@ function entryLabel(e: SessionEntry): { mode: string; detail: string } {
 export function History({ open, onClose }: Props) {
   const { stats, clearAll } = useStats()
   const [clearArmed, setClearArmed] = useState(false)
+  useEffect(() => {
+    if (open) playSound('page')
+  }, [open])
   const classes = [styles.overlay, open ? styles.open : ''].filter(Boolean).join(' ')
 
   const hasBests =
@@ -149,7 +153,7 @@ function BestsContent({ stats }: { stats: ReturnType<typeof useStats>['stats'] }
       nodes.push(
         <div key={`sbs-${range.id}`} className={styles.bestGroup}>
           <div className={styles.bestHead}>
-            Step by Step <span className={styles.bestRange}>{range.label}</span>
+            Three Steps <span className={styles.bestRange}>{range.label}</span>
           </div>
           <div className={styles.bestRow}>
             <span className={styles.bestLabel}>Best clean</span>
